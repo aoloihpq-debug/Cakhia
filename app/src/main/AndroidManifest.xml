@@ -5,7 +5,7 @@
     <application android:allowBackup="false" android:label="Cakhia TV"
         android:theme="@android:style/Theme.Material.NoActionBar"
         android:usesCleartextTraffic="true">
-        <activity android:name=".MainActivity" android:screenOrientation="landscape"
+        <activity android:name=".MainActivity" android:screenOrientation="fullSensor"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
             android:exported="true">
             <intent-filter>
