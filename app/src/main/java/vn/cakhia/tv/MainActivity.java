@@ -28,6 +28,7 @@ public class MainActivity extends Activity {
     private ProgressBar progress;
     private boolean videoFullscreen = false;
     private AudioManager audioManager;
+    private final AudioManager.OnAudioFocusChangeListener audioFocusListener = change -> { };
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable refreshTask = new Runnable() {
         @Override public void run() {
@@ -116,21 +117,14 @@ public class MainActivity extends Activity {
 
 
     private void requestAudioFocus() {
-        if (audioManager == null) return;
-        if (android.os.Build.VERSION.SDK_INT >= 26) {
-            android.media.AudioFocusRequest request =
-                new android.media.AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
-                    .setOnAudioFocusChangeListener(change -> { })
-                    .build();
-            audioManager.requestAudioFocus(request);
-        } else {
-            audioManager.requestAudioFocus(change -> { }, AudioManager.STREAM_MUSIC,
+        if (audioManager != null) {
+            audioManager.requestAudioFocus(audioFocusListener, AudioManager.STREAM_MUSIC,
                 AudioManager.AUDIOFOCUS_GAIN);
         }
     }
 
     private void abandonAudioFocus() {
-        if (audioManager != null) audioManager.abandonAudioFocus(null);
+        if (audioManager != null) audioManager.abandonAudioFocus(audioFocusListener);
     }
 
     // TV layout is activated after the viewer starts a video: hide the chat column
